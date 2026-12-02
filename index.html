@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" style="--accent:#0e7490">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SaaS Metrics Dashboard · Free Open-Source Calculator</title>
+<meta name="description" content="MRR, churn, NRR, LTV:CAC and CAC payback from a few honest numbers.">
+<meta property="og:title" content="SaaS Metrics Dashboard">
+<meta property="og:description" content="MRR, churn, NRR, LTV:CAC and CAC payback from a few honest numbers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://essa-shakeel.github.io/saas-metrics/">
+<meta property="og:image" content="https://essa-shakeel.github.io/saas-metrics/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://essa-shakeel.github.io/saas-metrics/assets/og.png">
+<meta name="theme-color" content="#0e7490">
+<meta name="author" content="Essa Shakeel">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e7490'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3E$%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>
+  <span class="tag">#69 · Business & Freelance</span>
+  <a class="gh" href="https://github.com/Essa-Shakeel/saas-metrics">View source on GitHub</a>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>SaaS Metrics Dashboard</h1>
+    <p class="lead">MRR, churn, NRR, LTV:CAC and CAC payback from a few honest numbers.</p>
+  </section>
+
+  <div class="grid">
+    <form id="inputs" class="card" autocomplete="off" onsubmit="return false">
+      <h2>Your numbers</h2>
+      <div class="row">
+        <label class="field"><span>Customers today</span><input type="number" name="start" value="420" min="0" step="any"></label>
+        <label class="field"><span>New per month</span><input type="number" name="newPerMonth" value="38" min="0" step="any"></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>ARPA ($ a month)</span><input type="number" name="arpa" value="96" min="0" step="any"><small>Average revenue per account.</small></label>
+        <label class="field"><span>Gross margin (%)</span><input type="number" name="grossMarginPct" value="78" min="0" max="100" step="any"></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Logo churn (% a month)</span><input type="number" name="churnPct" value="2.2" min="0" max="100" step="any"></label>
+        <label class="field"><span>Expansion (% of MRR a month)</span><input type="number" name="expansionPct" value="1.5" min="0" step="any"></label>
+      </div>
+      <label class="field"><span>Contraction (% of MRR a month)</span><input type="number" name="contractionPct" value="0.4" min="0" step="any"></label>
+      <label class="field"><span>CAC, cost to win one customer ($)</span><input type="number" name="cac" value="620" min="0" step="any"></label>
+    </form>
+    <section id="results" class="card" aria-live="polite">
+      <h2>Results</h2>
+      <div id="kpis" class="kpis"></div>
+      <p class="note" id="verdict"></p>
+      <div id="table"></div>
+      <h3>Customers over 24 months</h3>
+      <div class="chart short"><canvas id="chartCustomers" role="img" aria-label="Line chart of paying customers for 24 months"></canvas></div>
+      <h3>MRR over 24 months</h3>
+      <div class="chart short"><canvas id="chart" role="img" aria-label="Line chart of monthly recurring revenue for 24 months"></canvas></div>
+    </section>
+  </div>
+
+  <section class="card how">
+    <h2>How it works</h2>
+    <p>MRR is the paying customers times ARPA: <code>customers x ARPA</code>. ARR is MRR times 12. Each month, churn removes that share of customers and revenue, expansion adds to the MRR of the customers who stay, contraction takes some away, and new customers add their ARPA.</p>
+    <p>Lifetime value is the gross profit one customer produces before churn: <code>LTV = ARPA x gross margin / monthly churn</code>. LTV to CAC divides it by the cost to win that customer. CAC payback is <code>CAC / (ARPA x gross margin)</code>, the months of gross profit needed to recover the acquisition cost.</p>
+    <p>Net revenue retention is the share of today's MRR left after 12 months with no new customers: <code>(1 - churn + expansion - contraction)^12</code>. Above 100% means expansion outweighs losses.</p>
+    <p>Limits: rates are assumed steady for two years, and churn is applied equally to every customer. Early churn is usually higher than the average, so LTV is optimistic for new cohorts. With zero churn, LTV is shown as unlimited rather than as a number.</p>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">
+  Built by <a href="https://www.essashakeel.com">Essa Shakeel</a> ·
+  <a href="https://github.com/Essa-Shakeel/saas-metrics">Source code (MIT)</a> ·
+  Part of <a href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>, 100 free open-source money tools.<br>
+  Educational tool, not financial advice. Runs 100% in your browser: nothing you type is sent anywhere.
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "saas-metrics",
+  "version": "1.0.0",
+  "description": "MRR, churn, NRR, LTV:CAC and CAC payback from a few honest numbers.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Essa Shakeel (https://www.essashakeel.com)",
+  "homepage": "https://essa-shakeel.github.io/saas-metrics/",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "start": "npx --yes serve ."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "features": [
+    "MRR and ARR from customer count and average revenue per account",
+    "Lifetime value from ARPA, gross margin and monthly churn",
+    "LTV to CAC ratio and CAC payback in months",
+    "12-month net revenue retention including expansion and contraction",
+    "24-month projection of customers and MRR in two charts"
+  ],
+  "how": "`LTV = ARPA x gross margin / monthly churn`, `CAC payback = CAC / (ARPA x gross margin)`. Net revenue retention is `(1 - churn + expansion - contraction)^12`. Each projected month applies churn, expansion and contraction to existing MRR and adds new customers at ARPA.",
+  "topics": ["saas", "unit-economics", "mrr", "churn", "startup-metrics"]
+}
